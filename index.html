@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-M">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZenCrypt | Advanced Cybersecurity</title>
+    <!-- Load Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind Configuration for Custom Bright Green --><script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'bright-green': '#1cfc03', // The specific color requested by the user
+                        'dark-bg': '#0D1117', // Main background color
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Load Lucide Icons for aesthetic icons (still useful for menu/footer) --><script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Use Inter font family --><style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        :root {
+            --primary-green: #1cfc03; /* NEW BRIGHT GREEN */
+            --dark-background: #0D1117;
+            --secondary-dark: #14181f;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-background);
+            color: #E5E7EB; /* Light gray text */
+            scroll-behavior: smooth;
+        }
+
+        /* Custom glow effect for the main title/logo and text */
+        .text-glow {
+            /* Using the new bright green color in the shadow */
+            text-shadow: 0 0 7px rgba(28, 252, 3, 0.7), 0 0 15px rgba(28, 252, 3, 0.4);
+        }
+
+        /* --- HOME SECTION BACKGROUND ANIMATION --- */
+        #home {
+            position: relative;
+            overflow: hidden;
+            background-color: var(--dark-background);
+        }
+        #home::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            /* Radial gradient pulse for a dynamic, high-tech background */
+            background: radial-gradient(circle at 50% 50%, rgba(28, 252, 3, 0.1) 0%, transparent 40%);
+            animation: pulse-bg 15s infinite alternate;
+        }
+        @keyframes pulse-bg {
+            0% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.5); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 0.4; }
+        }
+        /* Ensure content is above the pseudo-element background */
+        #home > div {
+            position: relative;
+            z-index: 20;
+        }
+        /* --- END HOME BACKGROUND ANIMATION --- */
+
+        /* --- NAVBAR LINK HOVER EFFECT --- */
+        .nav-link {
+            position: relative;
+            padding-bottom: 5px; /* Space for the underline */
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0%;
+            height: 3px;
+            bottom: 0;
+            left: 50%;
+            background-color: var(--primary-green);
+            transition: all 0.3s ease-in-out;
+            transform: translateX(-50%);
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        /* --- END NAVBAR LINK HOVER EFFECT --- */
+
+
+        /* Custom pulsating button effect */
+        .btn-pulse {
+            position: relative;
+            z-index: 10;
+        }
+        .btn-pulse::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--primary-green);
+            border-radius: 0.75rem; /* Rounded-xl */
+            opacity: 0.4;
+            animation: pulse-grow 2s infinite;
+            z-index: -1;
+        }
+        @keyframes pulse-grow {
+            0% { transform: scale(1); opacity: 0.4; }
+            50% { transform: scale(1.05); opacity: 0.2; }
+            100% { transform: scale(1); opacity: 0.4; }
+        }
+
+        /* Animation for card hover */
+        .card-hover {
+            transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            /* Updated shadow for a more pronounced lift */
+            box-shadow: 0 20px 50px rgba(28, 252, 3, 0.5);
+            border-color: var(--primary-green);
+        }
+
+        /* Style for the visual placeholders */
+        .visual-placeholder {
+            min-height: 150px;
+            background: rgba(28, 252, 3, 0.05); /* Very slight green tint */
+            border: 2px dashed rgba(28, 252, 3, 0.5);
+            color: var(--primary-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            text-align: center;
+            letter-spacing: 0.05em;
+        }
+        
+        /* Custom styles for the Chatbot */
+        #chat-window {
+            z-index: 100;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), 0 0 15px rgba(28, 252, 3, 0.5);
+            transform: scale(0.95);
+            opacity: 0;
+            transform-origin: bottom right;
+        }
+        .chat-open {
+            /* This class is now primarily for the transition/animation state */
+            transform: scale(1);
+            opacity: 1;
+        }
+        #chat-messages {
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary-green) var(--secondary-dark);
+        }
+        #chat-messages::-webkit-scrollbar {
+            width: 8px;
+        }
+        #chat-messages::-webkit-scrollbar-thumb {
+            background-color: var(--primary-green);
+            border-radius: 10px;
+        }
+        .bot-message {
+            background-color: rgba(28, 252, 3, 0.1);
+            border-left: 3px solid var(--primary-green);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar (Fixed & Responsive) - TRANSPARENT DESIGN --><nav class="sticky top-0 z-50 bg-transparent backdrop-blur-sm shadow-2xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-24">
+                <!-- Logo/Brand --><div class="flex-shrink-0">
+                    <a href="#home" class="text-4xl font-extrabold text-white text-glow transition duration-300 hover:scale-[1.01]">ZenCrypt</a>
+                </div>
+
+                <!-- Desktop Menu --><div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="nav-link text-gray-300 hover:text-bright-green px-3 py-2 rounded-md text-lg font-medium transition duration-300">Home</a>
+                        <a href="#about" class="nav-link text-gray-300 hover:text-bright-green px-3 py-2 rounded-md text-lg font-medium transition duration-300">About Us</a>
+                        <a href="#why-zencrypt" class="nav-link text-gray-300 hover:text-bright-green px-3 py-2 rounded-md text-lg font-medium transition duration-300">Why Us</a>
+                        <a href="#contact" class="nav-link text-gray-300 hover:text-bright-green px-3 py-2 rounded-md text-lg font-medium transition duration-300">Contact</a>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button --><div class="md:hidden">
+                    <button id="mobile-menu-button" type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-bright-green/30 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-bright-green" aria-controls="mobile-menu" aria-expanded="false">
+                        <span class="sr-only">Open main menu</span>
+                        <i data-lucide="menu" class="h-8 w-8"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) --><div class="md:hidden hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 border-t border-[rgba(28,252,3,0.5)] bg-black/90">
+                <a href="#home" class="nav-link block px-3 py-2 rounded-md text-base font-medium text-white bg-bright-green/30">Home</a>
+                <a href="#about" class="nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-bright-green/30 hover:text-white">About Us</a>
+                <a href="#why-zencrypt" class="nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-bright-green/30 hover:text-white">Why Us</a>
+                <a href="#contact" class="nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-bright-green/30 hover:text-white">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- HOME SECTION (Hero) --><section id="home" class="min-h-screen flex flex-col items-center justify-center pt-24 pb-20 px-4 transition duration-700">
+            <div class="max-w-4xl text-center space-y-8 animate-in fade-in zoom-in duration-1000">
+                <p class="text-xl text-bright-green font-semibold uppercase tracking-wider">Future-Proof Your Security</p>
+                <h1 class="text-6xl sm:text-7xl lg:text-8xl font-extrabold leading-tight tracking-tighter text-white">
+                    <span class="block">Unbreakable</span>
+                    <span class="block text-bright-green text-glow">Cyber Defense</span>
+                    <span class="block mt-4 text-3xl sm:text-4xl text-gray-400 font-medium">Powered by ZenCrypt</span>
+                </h1>
+                <p class="text-lg text-gray-300 max-w-2xl mx-auto">
+                    We deliver advanced, AI-driven security solutions that seamlessly integrate into your infrastructure, protecting what matters most from evolving digital threats.
+                </p>
+                <div class="pt-6">
+                    <a href="#contact" class="btn-pulse inline-flex items-center space-x-2 px-8 py-4 bg-bright-green text-black text-xl font-bold rounded-xl shadow-lg hover:opacity-90 transition duration-300 ease-in-out">
+                        <span>Get Started Today</span>
+                        <i data-lucide="arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Image 1/4: Hero Illustration Placeholder --><div class="w-full max-w-xl mt-16 rounded-xl overflow-hidden shadow-2xl animate-in slide-in-from-bottom-20 duration-1000 delay-300">
+                <div class="visual-placeholder w-full h-80 rounded-xl shadow-inner shadow-bright-green/50">
+                    <p class="text-2xl">CYBERSECURITY NETWORK ILLUSTRATION</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION --><section id="about" class="py-24 px-4 bg-secondary-dark border-t border-b border-[rgba(28,252,3,0.5)] transition duration-700">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-5xl font-extrabold text-white mb-4">Our Mission: Absolute Trust</h2>
+                    <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+                        ZenCrypt is dedicated to building a safer digital world. We combine cutting-edge technology with deep human expertise.
+                    </p>
+                </div>
+
+                <!-- Core Features Grid (Images 2, 3, and 4) --><div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+
+                    <!-- Feature 1: AI Threat Detection --><div class="card-hover p-8 bg-gray-800/50 rounded-xl border border-[rgba(28,252,3,0.3)] hover:border-bright-green/70 transition duration-500 ease-in-out space-y-4">
+                        <!-- Image 2/4 Placeholder: Brain/AI --><div class="visual-placeholder h-40 rounded-lg mb-4">
+                            AI LEARNING MODEL
+                        </div>
+                        <h3 class="text-2xl font-bold text-white">AI Threat Detection</h3>
+                        <p class="text-gray-300">
+                            Utilizing proprietary machine learning models, we predict and neutralize zero-day threats before they impact your operations.
+                        </p>
+                        <a href="#" class="text-bright-green hover:text-white font-semibold flex items-center space-x-1 mt-3 transition duration-300">
+                            <span>Explore Service</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+
+                    <!-- Feature 2: Quantum-Proof Encryption --><div class="card-hover p-8 bg-gray-800/50 rounded-xl border border-[rgba(28,252,3,0.3)] hover:border-bright-green/70 transition duration-500 ease-in-out space-y-4">
+                        <!-- Image 3/4 Placeholder: Quantum/Lock --><div class="visual-placeholder h-40 rounded-lg mb-4">
+                            QUANTUM LOCK
+                        </div>
+                        <h3 class="text-2xl font-bold text-white">Quantum-Proof Encryption</h3>
+                        <p class="text-gray-300">
+                            Our data protection uses post-quantum cryptographic standards, securing your sensitive information for the next century.
+                        </p>
+                        <a href="#" class="text-bright-green hover:text-white font-semibold flex items-center space-x-1 mt-3 transition duration-300">
+                            <span>Explore Service</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+
+                    <!-- Feature 3: Monitoring & Response --><div class="card-hover p-8 bg-gray-800/50 rounded-xl border border-[rgba(28,252,3,0.3)] hover:border-bright-green/70 transition duration-500 ease-in-out space-y-4">
+                        <!-- Image 4/4 Placeholder: 24/7 Monitoring --><div class="visual-placeholder h-40 rounded-lg mb-4">
+                            24/7 SOC DASHBOARD
+                        </div>
+                        <h3 class="text-2xl font-bold text-white">24/7 Monitoring & Response</h3>
+                        <p class="text-gray-300">
+                            Our global security operations center provides round-the-clock monitoring and rapid incident response, minimizing downtime.
+                        </p>
+                        <a href="#" class="text-bright-green hover:text-white font-semibold flex items-center space-x-1 mt-3 transition duration-300">
+                            <span>Explore Service</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Stats/Pillars --><div class="mt-20 grid grid-cols-2 lg:grid-cols-4 gap-8 text-center border-t pt-10 border-gray-700">
+                    <div>
+                        <p class="text-5xl font-extrabold text-bright-green">99.9%</p>
+                        <p class="text-gray-400 mt-2">Uptime Reliability</p>
+                    </div>
+                    <div>
+                        <p class="text-5xl font-extrabold text-bright-green">10k+</p>
+                        <p class="text-gray-400 mt-2">Incidents Neutralized</p>
+                    </div>
+                    <div>
+                        <p class="text-5xl font-extrabold text-bright-green">25+</p>
+                        <p class="text-gray-400 mt-2">Years of Expertise</p>
+                    </div>
+                    <div>
+                        <p class="text-5xl font-extrabold text-bright-green">Tier 1</p>
+                        <p class="text-gray-400 mt-2">Threat Intelligence</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW: WHY ZENCRYPT SECTION --><section id="why-zencrypt" class="py-24 px-4 transition duration-700">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Left Column: Image 5/5 Placeholder --><div class="order-2 lg:order-1">
+                    <!-- Image 5/5 Placeholder: Trusted Partnership --><div class="visual-placeholder w-full h-96 rounded-2xl shadow-2xl shadow-bright-green/20">
+                        <p class="text-3xl">TRUSTED PARTNERSHIP VISUAL</p>
+                    </div>
+                </div>
+                
+                <!-- Right Column: Text Content --><div class="order-1 lg:order-2 space-y-6">
+                    <h2 class="text-5xl font-extrabold text-white mb-4">Why ZenCrypt?</h2>
+                    <p class="text-xl text-bright-green font-semibold">Security is our single focus. Innovation is our standard.</p>
+                    
+                    <p class="text-lg text-gray-300">
+                        Unlike generalized IT firms, ZenCrypt specializes exclusively in advanced cybersecurity defense. Our team is composed of cryptographers, AI architects, and veteran incident responders. We don't just patch vulnerabilities—we predict the next generation of attacks.
+                    </p>
+
+                    <ul class="space-y-3 text-gray-200 list-none pl-0">
+                        <li class="flex items-start space-x-3">
+                            <i data-lucide="award" class="w-6 h-6 text-bright-green mt-1 flex-shrink-0"></i>
+                            <span>**Certified Experts:** Global leader in post-quantum encryption standards.</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i data-lucide="shield-check" class="w-6 h-6 text-bright-green mt-1 flex-shrink-0"></i>
+                            <span>**Zero-Trust Philosophy:** Implement robust security models across your entire ecosystem.</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i data-lucide="bolt" class="w-6 h-6 text-bright-green mt-1 flex-shrink-0"></i>
+                            <span>**Scalable Infrastructure:** Solutions that grow with your business, from startups to enterprise.</span>
+                        </li>
+                    </ul>
+
+                    <a href="#contact" class="inline-flex items-center space-x-2 px-6 py-3 mt-4 bg-gray-800 text-bright-green text-lg font-semibold rounded-lg border border-bright-green/50 hover:bg-bright-green hover:text-black transition duration-300">
+                        <span>Talk to an Expert</span>
+                        <i data-lucide="message-square" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- CONTACT SECTION (UPDATED: SOCIAL LINKS) --><section id="contact" class="py-24 px-4 transition duration-700 bg-secondary-dark border-t border-[rgba(28,252,3,0.5)]">
+            <div class="max-w-4xl mx-auto bg-gray-900/70 p-8 sm:p-12 rounded-2xl shadow-2xl border border-[rgba(28,252,3,0.5)] text-center">
+                <div class="mb-10">
+                    <h2 class="text-5xl font-extrabold text-white mb-3">Connect With ZenCrypt</h2>
+                    <p class="text-xl text-gray-400">Follow our journey and connect with our team on our social platforms for the latest in cybersecurity.</p>
+                </div>
+
+                <!-- Social Media Links (INSTAGRAM ADDED) -->
+                <div class="flex justify-center space-x-8 mt-10">
+                    
+                    <a href="#" class="group flex flex-col items-center space-y-2 p-4 rounded-xl transition duration-300 hover:bg-bright-green/10">
+                        <i data-lucide="linkedin" class="w-10 h-10 text-bright-green group-hover:scale-110 transition duration-300"></i>
+                        <span class="text-gray-300 group-hover:text-bright-green font-semibold">LinkedIn</span>
+                    </a>
+
+                    <a href="#" class="group flex flex-col items-center space-y-2 p-4 rounded-xl transition duration-300 hover:bg-bright-green/10">
+                        <i data-lucide="twitter" class="w-10 h-10 text-bright-green group-hover:scale-110 transition duration-300"></i>
+                        <span class="text-gray-300 group-hover:text-bright-green font-semibold">Twitter / X</span>
+                    </a>
+
+                    <a href="#" class="group flex flex-col items-center space-y-2 p-4 rounded-xl transition duration-300 hover:bg-bright-green/10">
+                        <i data-lucide="instagram" class="w-10 h-10 text-bright-green group-hover:scale-110 transition duration-300"></i>
+                        <span class="text-gray-300 group-hover:text-bright-green font-semibold">Instagram</span>
+                    </a>
+
+                    <a href="#" class="group flex flex-col items-center space-y-2 p-4 rounded-xl transition duration-300 hover:bg-bright-green/10">
+                        <i data-lucide="github" class="w-10 h-10 text-bright-green group-hover:scale-110 transition duration-300"></i>
+                        <span class="text-gray-300 group-hover:text-bright-green font-semibold">GitHub</span>
+                    </a>
+
+                    <a href="#" class="group flex flex-col items-center space-y-2 p-4 rounded-xl transition duration-300 hover:bg-bright-green/10 hidden sm:flex">
+                        <i data-lucide="mail" class="w-10 h-10 text-bright-green group-hover:scale-110 transition duration-300"></i>
+                        <span class="text-gray-300 group-hover:text-bright-green font-semibold">Email</span>
+                    </a>
+                </div>
+
+                <div class="mt-12 pt-8 border-t border-gray-700">
+                    <p class="text-gray-500">For urgent inquiries, please reach out via **LinkedIn** or our dedicated email: <a href="mailto:contact@zencrypt.com" class="text-bright-green hover:underline">contact@zencrypt.com</a></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer (Instagram Added) --><footer class="bg-black border-t border-[rgba(28,252,3,0.5)] py-8 px-4">
+        <div class="max-w-7xl mx-auto text-center">
+            <p class="text-2xl font-bold text-bright-green mb-3">ZenCrypt</p>
+            <p class="text-gray-500">&copy; 2025 ZenCrypt. All rights reserved. | Securing the Digital Frontier.</p>
+            <div class="flex justify-center space-x-6 mt-4">
+                <a href="#" class="text-bright-green hover:text-white transition duration-300"><i data-lucide="twitter" class="w-6 h-6"></i></a>
+                <a href="#" class="text-bright-green hover:text-white transition duration-300"><i data-lucide="linkedin" class="w-6 h-6"></i></a>
+                <a href="#" class="text-bright-green hover:text-white transition duration-300"><i data-lucide="instagram" class="w-6 h-6"></i></a>
+                <a href="#" class="text-bright-green hover:text-white transition duration-300"><i data-lucide="github" class="w-6 h-6"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ----------------- CHATBOT WIDGET START ----------------- --><!-- Floating Chat Button --><button id="chat-toggle" class="fixed bottom-6 right-6 z-[110] p-4 bg-bright-green text-black rounded-full shadow-2xl hover:scale-105 transition-all duration-300 ease-in-out">
+        <i data-lucide="message-square" class="w-7 h-7"></i>
+    </button>
+
+    <!-- Chat Window (Hidden by default) --><div id="chat-window" class="fixed bottom-20 right-6 hidden flex-col w-80 h-96 bg-gray-900 border border-bright-green/50 rounded-xl overflow-hidden transition-all duration-300 ease-in-out">
+        
+        <!-- Chat Header --><div class="p-4 bg-black flex items-center justify-between border-b border-bright-green/50">
+            <div class="flex items-center space-x-2">
+                <div class="w-3 h-3 bg-bright-green rounded-full animate-pulse"></div>
+                <h3 class="text-lg font-bold text-white">ZenAssist Bot</h3>
+            </div>
+            <button id="chat-close" class="text-gray-400 hover:text-bright-green p-1 rounded-full transition duration-200">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Chat Messages Container --><div id="chat-messages" class="flex-grow p-4 space-y-4">
+            <!-- Initial Bot Message --><div class="flex justify-start">
+                <div class="bot-message max-w-[75%] p-3 rounded-xl rounded-tl-none text-gray-100 text-sm">
+                    Welcome! I'm ZenAssist. I can provide general info about ZenCrypt services like **AI Threat Detection** or **Quantum Encryption**. How can I help secure your business today?
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Input --><form id="chat-form" class="p-3 border-t border-bright-green/50 bg-gray-800">
+            <div class="flex space-x-2">
+                <input type="text" id="chat-input" placeholder="Ask a security question..." class="flex-grow p-2 text-sm bg-gray-700 border border-gray-600 rounded-lg focus:ring-bright-green focus:border-bright-green text-white placeholder-gray-400" required>
+                <button type="submit" class="p-2 bg-bright-green text-black rounded-lg hover:opacity-90 transition duration-200">
+                    <i data-lucide="send" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- ----------------- CHATBOT WIDGET END ----------------- --><!-- JavaScript for Interactivity and Responsiveness --><script>
+        // Store Lucide icon rendering logic to reuse for icon toggling
+        const renderIcon = (name) => {
+            return lucide.icons[name].toSvg({ class: 'w-7 h-7' });
+        };
+        const renderCloseIcon = (name) => {
+            return lucide.icons[name].toSvg({ class: 'w-5 h-5' });
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Initialize Lucide Icons
+            lucide.createIcons();
+
+            // 2. Mobile Menu Toggle Logic (unchanged)
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            if (mobileMenuButton && mobileMenu) {
+                mobileMenuButton.addEventListener('click', () => {
+                    const isExpanded = mobileMenuButton.getAttribute('aria-expanded') === 'true' || false;
+                    mobileMenuButton.setAttribute('aria-expanded', !isExpanded);
+                    mobileMenu.classList.toggle('hidden');
+                    
+                    const iconElement = mobileMenuButton.querySelector('i');
+                    if (iconElement) {
+                        const newIcon = !isExpanded ? 'x' : 'menu';
+                        iconElement.innerHTML = lucide.icons[newIcon].toSvg({ class: 'h-8 w-8' }); 
+                    }
+                });
+            }
+
+            // 3. Close mobile menu and scroll (unchanged)
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) {
+                         mobileMenu.classList.add('hidden');
+                         mobileMenuButton.setAttribute('aria-expanded', 'false');
+                         
+                         const iconElement = mobileMenuButton.querySelector('i');
+                         if (iconElement) {
+                             iconElement.innerHTML = lucide.icons['menu'].toSvg({ class: 'h-8 w-8' });
+                         }
+                    }
+                });
+            });
+
+            // 4. Section Scroll Fade-In Effect (unchanged)
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('opacity-100', 'translate-y-0');
+                        entry.target.classList.remove('opacity-0', 'translate-y-10');
+                        observer.unobserve(entry.target); 
+                    }
+                });
+            }, {
+                rootMargin: '0px',
+                threshold: 0.1 
+            });
+
+            document.querySelectorAll('#about, #why-zencrypt, #contact').forEach(section => {
+                section.classList.add('opacity-0', 'translate-y-10', 'transition', 'duration-1000', 'ease-out');
+                observer.observe(section);
+            });
+
+
+            // 6. CHATBOT LOGIC START (FINAL FIX)
+            const chatToggle = document.getElementById('chat-toggle');
+            const chatClose = document.getElementById('chat-close');
+            const chatWindow = document.getElementById('chat-window');
+            const chatForm = document.getElementById('chat-form');
+            const chatInput = document.getElementById('chat-input');
+            const chatMessages = document.getElementById('chat-messages');
+
+            // Function to handle showing/hiding the chat window with transition
+            const toggleChat = () => {
+                const isHidden = chatWindow.classList.contains('hidden');
+                const chatButtonIcon = chatToggle.querySelector('i');
+
+                if (isHidden) {
+                    // --- OPENING SEQUENCE (RELIABLE FIX: Force Reflow using offsetHeight) ---
+                    if (chatButtonIcon) chatButtonIcon.innerHTML = renderIcon('x');
+                    
+                    // 1. Remove 'hidden' instantly (makes it visible with opacity: 0, scale: 0.95)
+                    chatWindow.classList.remove('hidden');
+
+                    // 2. FORCE BROWSER REFLOW/REPAINT: Reading offsetHeight is the most common and robust way 
+                    // to ensure the browser processes the 'display: block' state before moving to the next line.
+                    void chatWindow.offsetHeight; 
+                    
+                    // 3. Add 'chat-open' to trigger the smooth CSS transition
+                    chatWindow.classList.add('chat-open');
+
+                } else {
+                    // --- CLOSING SEQUENCE ---
+                    // 1. Start CSS transition by removing 'chat-open'
+                    chatWindow.classList.remove('chat-open');
+
+                    // 2. Wait for the transition to finish (300ms + buffer) before adding 'hidden' (display: none)
+                    setTimeout(() => {
+                        chatWindow.classList.add('hidden');
+                        // 3. Change icon back to 'message-square'
+                        if (chatButtonIcon) chatButtonIcon.innerHTML = renderIcon('message-square');
+                    }, 350); 
+                }
+            };
+
+            chatToggle.addEventListener('click', toggleChat);
+            chatClose.addEventListener('click', toggleChat);
+
+            // Function to add a message to the chat container
+            const addMessage = (text, sender) => {
+                const messageDiv = document.createElement('div');
+                const messageBubble = document.createElement('div');
+                messageBubble.innerHTML = text; // Use innerHTML to allow for bold markdown
+                messageBubble.classList.add('max-w-[75%]', 'p-3', 'rounded-xl', 'text-sm');
+
+                if (sender === 'user') {
+                    messageDiv.classList.add('flex', 'justify-end');
+                    messageBubble.classList.add('bg-bright-green', 'text-black', 'rounded-br-none', 'shadow-md');
+                } else { // bot
+                    messageDiv.classList.add('flex', 'justify-start');
+                    messageBubble.classList.add('bot-message', 'text-gray-100', 'rounded-tl-none', 'shadow-lg');
+                }
+
+                messageDiv.appendChild(messageBubble);
+                chatMessages.appendChild(messageDiv);
+                
+                // Scroll to the bottom of the messages
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            };
+
+            // Simple bot response logic (UPDATED)
+            const getBotResponse = (userInput) => {
+                const input = userInput.toLowerCase();
+
+                if (input.includes('hello') || input.includes('hi there') || input.includes('hi')) {
+                    return "Hello! I'm **ZenAssist**, ZenCrypt's AI helper. How can I guide you through our security offerings today? Try asking me your name or professional status!";
+                } else if (input.includes('name')) {
+                    return "I am ZenAssist, an AI built by ZenCrypt. To protect your privacy, I don't store your personal information. What's your name, by the way?";
+                } else if (input.includes('email')) {
+                    return "To maintain your privacy, I don't collect personal emails. If you need to send us an email, you can reach us directly at **contact@zencrypt.com**.";
+                } else if (input.includes('contact number') || input.includes('phone')) {
+                    return "You can call ZenCrypt's main line at **1-800-ZEN-SECURE** (fake number), or for a faster response, please connect with us on LinkedIn!";
+                } else if (input.includes('student') || input.includes('professional') || input.includes('occupation') || input.includes('status')) {
+                    return "ZenCrypt primarily serves **professionals** and **enterprises** seeking advanced, scalable security. If you are a student, we recommend following our GitHub for open-source insights!";
+                } else if (input.includes('ai threat detection') || input.includes('ai')) {
+                    return "Our **AI Threat Detection** uses advanced machine learning to predict and neutralize zero-day threats proactively. It integrates seamlessly with your existing infrastructure.";
+                } else if (input.includes('quantum') || input.includes('encryption')) {
+                    return "ZenCrypt offers **quantum-proof encryption** standards, ensuring your data remains secure against future quantum computing threats. This is critical for long-term data protection.";
+                } else if (input.includes('contact') || input.includes('expert')) {
+                    return "For direct support, please connect with us on **LinkedIn, Instagram**, or send an email. See the dedicated Connect With ZenCrypt section above!";
+                } else if (input.includes('pricing') || input.includes('cost')) {
+                    return "Our pricing is customized based on your enterprise needs. Please contact us on LinkedIn or by email to receive a tailored quote.";
+                } else {
+                    return "I'm still learning! For complex or unique inquiries, please use our social media channels or email, as detailed in the 'Connect With ZenCrypt' section.";
+                }
+            };
+
+            // Handle chat form submission
+            chatForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const userInput = chatInput.value.trim();
+                
+                if (userInput === '') return;
+
+                // Add user message
+                addMessage(userInput, 'user');
+                chatInput.value = ''; // Clear input
+
+                // Simulate typing delay for bot response
+                setTimeout(() => {
+                    const botResponse = getBotResponse(userInput);
+                    addMessage(botResponse, 'bot');
+                }, 800);
+            });
+            // 6. CHATBOT LOGIC END
+        });
+    </script>
+    
+
+</body>
+</html>
